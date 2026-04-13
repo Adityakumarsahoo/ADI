@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import { motion } from 'framer-motion'
 import ExperienceCard from '../Cards/ExperienceCard';
 import { experiences as defaultExperiences } from '../../data/constants';
+import { fetchExperience } from '../../utils/api';
 
 const Container = styled.div`
     display: flex;
@@ -209,9 +210,6 @@ const Experience = () => {
     const [expandedIndex, setExpandedIndex] = useState(null);
 
     useEffect(() => {
-        // API Imports
-        const { fetchExperience } = require('../../utils/api');
-        
         const loadExperience = async () => {
             try {
                 const res = await fetchExperience();

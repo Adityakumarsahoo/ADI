@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { FaCalendarAlt, FaTag } from 'react-icons/fa';
+import { fetchBlogs } from '../../utils/api';
 
 const Container = styled.div`
     display: flex;
@@ -216,9 +217,6 @@ const Blog = () => {
     const [selectedBlog, setSelectedBlog] = useState(null);
 
     useEffect(() => {
-        // API Imports
-        const { fetchBlogs } = require('../../utils/api');
-        
         const loadBlogs = async () => {
             try {
                 const res = await fetchBlogs();

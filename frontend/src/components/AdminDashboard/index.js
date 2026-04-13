@@ -1,18 +1,18 @@
 import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { FaHome, FaLayerGroup, FaUserLock, FaTable, FaSearch, FaBell, FaPlus, FaTasks, FaUsers, FaChartLine, FaTrash, FaEye, FaUserEdit, FaSave, FaPen, FaCheckCircle, FaBullhorn, FaPaperPlane, FaCode, FaBriefcase, FaGraduationCap, FaTools, FaFileAlt, FaCloudDownloadAlt, FaExclamationTriangle, FaEnvelope } from 'react-icons/fa';
-import { Bio, projects as defaultProjects, experiences as defaultExperiences, skills as defaultSkills, education as defaultEducation } from '../../data/constants';
+import { FaHome, FaUserLock, FaSearch, FaBell, FaPlus, FaTasks, FaUsers, FaChartLine, FaTrash, FaUserEdit, FaPen, FaCheckCircle, FaBullhorn, FaPaperPlane, FaCode, FaCloudDownloadAlt, FaExclamationTriangle, FaEnvelope } from 'react-icons/fa';
+import { projects as defaultProjects, experiences as defaultExperiences, skills as defaultSkills, education as defaultEducation } from '../../data/constants';
 import Snackbar from '../Snackbar';
 import { 
-    fetchUsers, fetchTasks, createTask, updateTask, deleteTask, 
-    fetchBroadcasts, createBroadcast,
+    fetchUsers, fetchTasks, deleteTask, 
     fetchBio, updateBio, 
     fetchProjects, createProject, updateProject, deleteProject,
     fetchSkills, createSkill, updateSkill, deleteSkill,
     fetchExperience, createExperience, updateExperience, deleteExperience,
     fetchEducation, createEducation, updateEducation, deleteEducation,
-    updateUser
+    updateUser,
+    fetchContacts, fetchAdminInboxMessages, createTask, createBroadcast, updateContact, deleteContact, markAdminInboxMessageSeen
 } from '../../utils/api';
 
 const Page = styled.div`
@@ -645,8 +645,6 @@ const AdminDashboard = () => {
 
   const loadData = async () => {
     try {
-        const { fetchContacts } = require('../../utils/api');
-        const { fetchAdminInboxMessages } = require('../../utils/api');
         const [usersRes, tasksRes, bioRes, projectsRes, skillsRes, expRes, eduRes, contactsRes, inboxRes] = await Promise.all([
             fetchUsers(),
             fetchTasks(),
@@ -703,7 +701,6 @@ const AdminDashboard = () => {
   };
 
   const handleCreateTask = async () => {
-    const { createTask } = require('../../utils/api');
     try {
         const payload = { ...taskForm, assignedTo: taskForm.assignedTo || null }; // null = unassigned/all? No, let's enforce user or handle broadcast separately. 
         // For now, let's say assignedTo is required for specific task, or if empty -> maybe a pool? 
@@ -722,7 +719,6 @@ const AdminDashboard = () => {
   };
 
   const handleSendBroadcast = async () => {
-    const { createBroadcast } = require('../../utils/api');
     try {
         const payload = { ...broadcastForm, targetUser: broadcastForm.targetUser || null };
         await createBroadcast(payload);
@@ -1274,7 +1270,6 @@ const AdminDashboard = () => {
                                                     setIsContactDetailModalOpen(true);
                                                     try {
                                                         if (!c.seen) {
-                                                            const { updateContact } = require('../../utils/api');
                                                             await updateContact(c._id, { seen: true });
                                                             loadData();
                                                         }
@@ -1290,7 +1285,6 @@ const AdminDashboard = () => {
                                             <button
                                                 onClick={async () => {
                                                     try {
-                                                        const { updateContact } = require('../../utils/api');
                                                         await updateContact(c._id, { seen: !c.seen });
                                                         setSnackbar({ open: true, message: c.seen ? 'Marked as new' : 'Marked as seen', severity: 'success' });
                                                         loadData();
@@ -1310,7 +1304,6 @@ const AdminDashboard = () => {
                                                 onClick={async () => {
                                                     try {
                                                         if (!c.seen) {
-                                                            const { updateContact } = require('../../utils/api');
                                                             await updateContact(c._id, { seen: true });
                                                             loadData();
                                                         }
@@ -1331,7 +1324,6 @@ const AdminDashboard = () => {
                                                 onClick={async () => {
                                                     try {
                                                         if (!window.confirm('Delete this message?')) return;
-                                                        const { deleteContact } = require('../../utils/api');
                                                         await deleteContact(c._id);
                                                         setSnackbar({ open: true, message: 'Message deleted', severity: 'success' });
                                                         loadData();
@@ -1698,7 +1690,6 @@ const AdminDashboard = () => {
                                   onClick={async () => {
                                     try {
                                       if (!m.seenByAdmin) {
-                                        const { markAdminInboxMessageSeen } = require('../../utils/api');
                                         await markAdminInboxMessageSeen(m._id);
                                         loadData();
                                       }
@@ -1729,7 +1720,6 @@ const AdminDashboard = () => {
                                         e.stopPropagation();
                                         try {
                                           if (!m.seenByAdmin) {
-                                            const { markAdminInboxMessageSeen } = require('../../utils/api');
                                             await markAdminInboxMessageSeen(m._id);
                                             loadData();
                                           }
@@ -1866,7 +1856,6 @@ const AdminDashboard = () => {
                                 try {
                                     if (!selectedContact?._id) return;
                                     if (!window.confirm('Delete this message?')) return;
-                                    const { deleteContact } = require('../../utils/api');
                                     await deleteContact(selectedContact._id);
                                     setSnackbar({ open: true, message: 'Message deleted', severity: 'success' });
                                     setIsContactDetailModalOpen(false);

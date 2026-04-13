@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Container, Wrapper, Title, Desc, CardContainer, ToggleButtonGroup, ToggleButton, Divider } from './ProjectsStyle'
 import ProjectCard from '../Cards/ProjectCards'
-import { projects as defaultProjects } from '../../data/constants'
+import { projects as defaultProjects } from '../../data/constants';
+import { fetchProjects } from '../../utils/api';
 
 
 const Projects = ({openModal,setOpenModal}) => {
@@ -14,9 +15,6 @@ const Projects = ({openModal,setOpenModal}) => {
   };
 
   useEffect(() => {
-    // API Imports
-    const { fetchProjects } = require('../../utils/api');
-    
     const loadProjects = async () => {
         try {
             const res = await fetchProjects();

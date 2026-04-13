@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import styled from 'styled-components'
 import { motion } from 'framer-motion'
 import { skills as defaultSkills } from '../../data/constants'
+import { fetchSkills } from '../../utils/api'
 
 const Container = styled.div`
 display: flex;
@@ -331,9 +332,6 @@ const Skills = () => {
   };
 
   useEffect(() => {
-    // API Imports
-    const { fetchSkills } = require('../../utils/api');
-    
     const loadSkills = async () => {
         try {
             const res = await fetchSkills();

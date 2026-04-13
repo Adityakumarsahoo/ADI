@@ -4,6 +4,7 @@ import { HeroContainer, HeroBg, HeroLeftContainer, HeroRightContainer, HeroInner
 import HeroImg from '../../images/HeroImage.jpg'
 import Typewriter from 'typewriter-effect';
 import { Bio as DefaultBio } from '../../data/constants';
+import { fetchBio } from '../../utils/api';
 
 const HeroSection = () => {
     const [bio, setBio] = useState(DefaultBio);
@@ -24,9 +25,6 @@ const HeroSection = () => {
     };
 
     useEffect(() => {
-        // API Imports
-        const { fetchBio } = require('../../utils/api');
-        
         const loadBio = async () => {
             try {
                 const res = await fetchBio();

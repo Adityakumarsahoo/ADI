@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import Snackbar from '../Snackbar';
+import { register, login } from '../../utils/api';
 
 const countryCodes = [
   { code: 'IN', name: 'India', dial_code: '+91', flag: '🇮🇳' },
@@ -243,8 +244,7 @@ const Authentication = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Import API functions
-    const { register, login } = require('../../utils/api');
+
     
     try {
       if (isSignUp) {

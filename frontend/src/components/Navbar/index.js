@@ -5,6 +5,7 @@ import { FaBars, FaGithub, FaUser, FaTools, FaBriefcase, FaProjectDiagram, FaGra
 import LogoDark from '../../images/logo_dark.png';
 import { Bio as DefaultBio } from '../../data/constants';
 import { useTheme } from 'styled-components';
+import { fetchBio } from '../../utils/api';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -31,9 +32,6 @@ const Navbar = () => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener('scroll', onScroll);
-    
-    // API Imports
-    const { fetchBio } = require('../../utils/api');
     
     const loadBio = async () => {
         try {

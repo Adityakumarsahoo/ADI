@@ -6,6 +6,7 @@ import emailjs from '@emailjs/browser';
 import Snackbar from '../Snackbar';
 import ContactAssistant from './ContactAssistant';
 import { Bio } from '../../data/constants';
+import { submitContact } from '../../utils/api';
 
 const Container = styled.div`
 display: flex;
@@ -542,9 +543,6 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Import API
-    const { submitContact } = require('../../utils/api');
-
     const formData = new FormData(form.current);
     const newSubmission = {
       user_type: formData.get('user_type'),

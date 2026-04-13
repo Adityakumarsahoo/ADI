@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react'
 import styled from 'styled-components'
 import { motion } from 'framer-motion'
 import { education as defaultEducation } from '../../data/constants';
+import { fetchEducation } from '../../utils/api';
 import EducationCard from '../Cards/EducationCard';
 
 const Container = styled.div`
@@ -209,9 +210,6 @@ const Education = () => {
     const [expandedIndex, setExpandedIndex] = useState(null);
 
     useEffect(() => {
-        // API Imports
-        const { fetchEducation } = require('../../utils/api');
-        
         const loadEducation = async () => {
             try {
                 const res = await fetchEducation();

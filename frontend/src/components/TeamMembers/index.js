@@ -17,13 +17,12 @@ import {
   Actions,
   IconLink,
 } from './style';
+import { fetchTeamMembers } from '../../utils/api';
 
 const TeamMembers = () => {
   const [members, setMembers] = useState([]);
 
   useEffect(() => {
-    const { fetchTeamMembers } = require('../../utils/api');
-
     const load = async () => {
       try {
         const res = await fetchTeamMembers();
